@@ -1,0 +1,26 @@
+# Para pegar en OMV, en Services > Compose > Files.
+# Cambiá las líneas marcadas con <---
+# Si la contraseña o una clave tiene un signo $, escribilo dos veces: $$
+services:
+  rutas:
+    image: ghcr.io/gabri86/quorrarutas:0.1.0
+    container_name: quorra-rutas
+    restart: unless-stopped
+    # Usuario y grupo con permiso de escritura en las dos carpetas. 100 es el grupo "users" de OMV.
+    user: "1000:100"
+    ports:
+      - "8998:8080"
+    environment:
+      TZ: America/Argentina/Buenos_Aires
+      Rutas__Password: "" # <--- la contraseña para entrar, de 12 letras o más
+      Rutas__GoogleServerKey: "" # <--- clave "Rutas servidor"
+      Rutas__GoogleBrowserKey: "" # <--- clave "Rutas mapa"
+      Rutas__BackupFolder: /backups
+    volumes:
+      - "/srv/dev-disk-by-uuid-XXXX/rutas-datos:/data" # <--- carpeta de datos
+      - "/srv/dev-disk-by-uuid-XXXX/rutas-backups:/backups" # <--- carpeta de backups
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ok <&3"]
+      interval: 1m
+      timeout: 5s
+      start_period: 30s

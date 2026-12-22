@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QuorraRutas.Web/QuorraRutas.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/QuorraRutas.Tests/QuorraRutas.Tests.csproj" />
+  </Folder>
+</Solution>
